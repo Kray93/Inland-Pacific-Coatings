@@ -44,7 +44,9 @@ export const metadata: Metadata = {
 
 const localBusinessSchema = {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
+  "@type": ["LocalBusiness", "HomeAndConstructionBusiness"],
+  "@id": "https://ipcepoxy.com/#business",
+  "legalName": "Inland Pacific Coatings, LLC",
   "name": "Inland Pacific Coatings",
   "url": "https://ipcepoxy.com",
   "telephone": "+1-208-714-1951",
@@ -54,10 +56,27 @@ const localBusinessSchema = {
   "priceRange": "$$",
   "address": {
     "@type": "PostalAddress",
-    "addressLocality": "Coeur d'Alene",
+    "streetAddress": "4315 E 3rd Ave, Ste C",
+    "addressLocality": "Post Falls",
     "addressRegion": "ID",
+    "postalCode": "83854",
     "addressCountry": "US"
   },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 47.707587,
+    "longitude": -116.890275
+  },
+  "hasMap": "https://www.google.com/maps/search/?api=1&query=Inland+Pacific+Coatings+LLC+4315+E+3rd+Ave+Post+Falls+ID+83854",
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "opens": "07:00",
+      "closes": "16:00"
+    }
+  ],
+  "logo": "https://ipcepoxy.com/ipc-logo.jpg",
   "areaServed": [
     {
       "@type": "City",
@@ -93,7 +112,9 @@ const localBusinessSchema = {
     ]
   },
   "sameAs": [
-    "https://ipcepoxy.com"
+    "https://www.facebook.com/profile.php?id=61580996932996",
+    "https://www.instagram.com/inlandpacificcoating",
+    "https://www.google.com/maps/search/?api=1&query=Inland+Pacific+Coatings+LLC+4315+E+3rd+Ave+Post+Falls+ID+83854"
   ]
 };
 
