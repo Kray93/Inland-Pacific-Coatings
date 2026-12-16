@@ -38,35 +38,13 @@ export function ContactForm() {
         </div>
 
         <div className="form-wrap">
-          <p style={{ marginTop: 0 }}>
-            In the project details, a few specifics help us quote faster:
-          </p>
-          <ul style={{ marginTop: 8, paddingLeft: 18, lineHeight: 1.6 }}>
-            <li>
-              <strong>Roof rejuvenation:</strong> roof age, shingle type, and
-              any granule loss, curling, or leaks.
-            </li>
-            <li>
-              <strong>Painting:</strong> interior, exterior, or cabinets —
-              which rooms or areas, and roughly how large.
-            </li>
-            <li>
-              <strong>Epoxy &amp; concrete:</strong> floor, countertop, garage,
-              or patio — about how big, and the look you have in mind.
-            </li>
-            <li>
-              <strong>Tub &amp; sink reglazing:</strong> how many, what
-              material, and any chips or cracks.
-            </li>
-          </ul>
-
           <iframe
             src={SWYTCH_FORM_URL}
             title="Request an Estimate — Inland Pacific Coatings"
             loading="lazy"
             style={{
               width: "100%",
-              minHeight: 980,
+              minHeight: 840,
               border: 0,
               borderRadius: 16,
               background: "#FAF6EC",
