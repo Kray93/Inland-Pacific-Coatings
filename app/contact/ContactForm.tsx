@@ -1,27 +1,7 @@
-"use client";
-
-import { useState } from "react";
-import { estimateOptions } from "../lib/services";
+const SWYTCH_FORM_URL =
+  "https://us-central1-vertexifycx-orbit.cloudfunctions.net/leadForm?form=TuLcDMExa0WEvREvsmry";
 
 export function ContactForm() {
-  const [projects, setProjects] = useState([
-    { projectType: "", details: "" }
-  ]);
-
-  const addProject = () => {
-    setProjects([...projects, { projectType: "", details: "" }]);
-  };
-
-  const updateProject = (
-    index: number,
-    field: "projectType" | "details",
-    value: string
-  ) => {
-    const updated = [...projects];
-    updated[index][field] = value;
-    setProjects(updated);
-  };
-
   return (
     <main className="section dark-section">
       <div className="container two-col">
@@ -36,10 +16,10 @@ export function ContactForm() {
 
           <p className="lead" style={{ marginTop: 18 }}>
             From countertop resurfacing and custom epoxy counters to decorative
-            floors and garages or outdoor living surfaces, Inland Pacific
-            Coatings is built to help clients create spaces that look elevated
-            and perform beautifully. Tell us about your countertop, floor,
-            garage, or outdoor-surface project.
+            floors, garages, and outdoor living surfaces — plus residential and
+            commercial painting and roof rejuvenation for asphalt shingles —
+            Inland Pacific Coatings is built to help clients create spaces that
+            look elevated and perform beautifully. Tell us about your project.
           </p>
 
           <p>
@@ -58,85 +38,41 @@ export function ContactForm() {
         </div>
 
         <div className="form-wrap">
-          <form
-            action="https://api.web3forms.com/submit"
-            method="POST"
-            className="form-grid"
-          >
-            <input
-              type="hidden"
-              name="access_key"
-              value="eb3f9dd0-c44b-426d-bc76-67926e0f3c90"
-            />
-            <input
-              type="hidden"
-              name="subject"
-              value="New Estimate Request - Inland Pacific Coatings"
-            />
-            <input
-              type="hidden"
-              name="from_name"
-              value="Inland Pacific Coatings Website"
-            />
-            <input
-              type="hidden"
-              name="redirect"
-              value="https://ipcepoxy.com/thank-you"
-            />
+          <p style={{ marginTop: 0 }}>
+            In the project details, a few specifics help us quote faster:
+          </p>
+          <ul style={{ marginTop: 8, paddingLeft: 18, lineHeight: 1.6 }}>
+            <li>
+              <strong>Roof rejuvenation:</strong> roof age, shingle type, and
+              any granule loss, curling, or leaks.
+            </li>
+            <li>
+              <strong>Painting:</strong> interior, exterior, or cabinets —
+              which rooms or areas, and roughly how large.
+            </li>
+            <li>
+              <strong>Epoxy &amp; concrete:</strong> floor, countertop, garage,
+              or patio — about how big, and the look you have in mind.
+            </li>
+            <li>
+              <strong>Tub &amp; sink reglazing:</strong> how many, what
+              material, and any chips or cracks.
+            </li>
+          </ul>
 
-            <div className="input-row">
-              <input name="name" placeholder="Name" required />
-              <input name="phone" placeholder="Phone" required />
-            </div>
-
-            <input type="email" name="email" placeholder="Email" required />
-            <input name="city" placeholder="City" />
-
-            {projects.map((project, index) => (
-              <div key={index} className="project-block">
-                <select
-                  name="project_type[]"
-                  value={project.projectType}
-                  onChange={(e) =>
-                    updateProject(index, "projectType", e.target.value)
-                  }
-                  required
-                >
-                  <option value="" disabled>
-                    Select a project type
-                  </option>
-                  {estimateOptions.map((opt) => (
-                    <option key={opt.label}>{opt.label}</option>
-                  ))}
-                </select>
-
-                <textarea
-                  name="project_details[]"
-                  placeholder={
-                    estimateOptions.find((o) => o.label === project.projectType)?.hint ??
-                    "Tell us about your project"
-                  }
-                  value={project.details}
-                  onChange={(e) =>
-                    updateProject(index, "details", e.target.value)
-                  }
-                  required
-                />
-              </div>
-            ))}
-
-            <button
-              type="button"
-              className="btn btn-secondary"
-              onClick={addProject}
-            >
-              + Add Another Project
-            </button>
-
-            <button className="btn btn-primary" type="submit">
-              Submit Estimate Request
-            </button>
-          </form>
+          <iframe
+            src={SWYTCH_FORM_URL}
+            title="Request an Estimate — Inland Pacific Coatings"
+            loading="lazy"
+            style={{
+              width: "100%",
+              minHeight: 980,
+              border: 0,
+              borderRadius: 16,
+              background: "#FAF6EC",
+              display: "block",
+            }}
+          />
         </div>
       </div>
     </main>
