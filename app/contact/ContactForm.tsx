@@ -7,7 +7,7 @@ export function ContactForm() {
       <style>{`
         .estimate-form-frame {
           width: 100%;
-          height: 1080px;
+          height: 1220px;
           border: 0;
           border-radius: 16px;
           background: #FAF6EC;
@@ -15,7 +15,7 @@ export function ContactForm() {
         }
         @media (max-width: 640px) {
           .estimate-form-frame {
-            height: 1240px;
+            height: 1400px;
           }
           .estimate-form-wrap {
             padding: 10px !important;
