@@ -1,142 +1,103 @@
-"use client";
-
-import { useState } from "react";
-import { estimateOptions } from "../lib/services";
+const SWYTCH_FORM_URL =
+  "https://us-central1-vertexifycx-orbit.cloudfunctions.net/leadForm?form=TuLcDMExa0WEvREvsmry";
 
 export function ContactForm() {
-  const [projects, setProjects] = useState([
-    { projectType: "", details: "" }
-  ]);
-
-  const addProject = () => {
-    setProjects([...projects, { projectType: "", details: "" }]);
-  };
-
-  const updateProject = (
-    index: number,
-    field: "projectType" | "details",
-    value: string
-  ) => {
-    const updated = [...projects];
-    updated[index][field] = value;
-    setProjects(updated);
-  };
-
   return (
     <main className="section dark-section">
-      <div className="container two-col">
-        <div>
+      <style>{`
+        .estimate-form-frame {
+          width: 100%;
+          height: 1220px;
+          border: 0;
+          border-radius: 16px;
+          background: #FAF6EC;
+          display: block;
+        }
+        @media (max-width: 640px) {
+          .estimate-form-frame {
+            height: 1400px;
+          }
+          .estimate-form-wrap {
+            padding: 10px !important;
+            border-radius: 20px !important;
+          }
+        }
+      `}</style>
+
+      <div className="container" style={{ maxWidth: 860 }}>
+        <div style={{ textAlign: "center", marginBottom: 36 }}>
           <div className="eyebrow" style={{ color: "var(--gold-soft)" }}>
             Request an Estimate
           </div>
 
           <h1 style={{ marginTop: 14 }}>
-            Let's talk about your surface transformation!
+            Let&apos;s talk about your surface transformation!
           </h1>
 
-          <p className="lead" style={{ marginTop: 18 }}>
-            From countertop resurfacing and custom epoxy counters to decorative
-            floors and garages or outdoor living surfaces, Inland Pacific
-            Coatings is built to help clients create spaces that look elevated
-            and perform beautifully. Tell us about your countertop, floor,
-            garage, or outdoor-surface project.
-          </p>
-
-          <p>
-            <strong style={{ color: "var(--gold-soft)" }}>Phone:</strong>{" "}
-            208.714.1951
-          </p>
-          <p>
-            <strong style={{ color: "var(--gold-soft)" }}>Email:</strong>{" "}
-            kevin@ipcepoxy.com
-          </p>
-          <p>
-            <strong style={{ color: "var(--gold-soft)" }}>Service Area:</strong>{" "}
-            Coeur d&apos;Alene, Spokane, and surrounding Inland Northwest
-            communities
+          <p style={{ marginTop: 20, fontSize: "1.15rem" }}>
+            Prefer to talk?{" "}
+            <a
+              href="tel:+12087141951"
+              style={{
+                color: "var(--gold-soft)",
+                fontWeight: 700,
+                whiteSpace: "nowrap",
+              }}
+            >
+              208.714.1951
+            </a>
           </p>
         </div>
 
-        <div className="form-wrap">
-          <form
-            action="https://api.web3forms.com/submit"
-            method="POST"
-            className="form-grid"
+        <div
+          className="form-wrap estimate-form-wrap"
+          style={{ padding: 16, maxWidth: 760, margin: "0 auto" }}
+        >
+          <iframe
+            className="estimate-form-frame"
+            src={SWYTCH_FORM_URL}
+            title="Request an Estimate — Inland Pacific Coatings"
+            loading="lazy"
+            scrolling="no"
+          />
+        </div>
+
+        <div style={{ maxWidth: 760, margin: "48px auto 0" }}>
+          <p className="lead">
+            From countertop resurfacing and custom epoxy counters to decorative
+            floors, garages, and outdoor living surfaces — plus residential and
+            commercial painting and roof rejuvenation for asphalt shingles —
+            Inland Pacific Coatings is built to help clients create spaces that
+            look elevated and perform beautifully. Tell us about your project.
+          </p>
+
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
+              gap: 24,
+              marginTop: 32,
+            }}
           >
-            <input
-              type="hidden"
-              name="access_key"
-              value="eb3f9dd0-c44b-426d-bc76-67926e0f3c90"
-            />
-            <input
-              type="hidden"
-              name="subject"
-              value="New Estimate Request - Inland Pacific Coatings"
-            />
-            <input
-              type="hidden"
-              name="from_name"
-              value="Inland Pacific Coatings Website"
-            />
-            <input
-              type="hidden"
-              name="redirect"
-              value="https://ipcepoxy.com/thank-you"
-            />
-
-            <div className="input-row">
-              <input name="name" placeholder="Name" required />
-              <input name="phone" placeholder="Phone" required />
-            </div>
-
-            <input type="email" name="email" placeholder="Email" required />
-            <input name="city" placeholder="City" />
-
-            {projects.map((project, index) => (
-              <div key={index} className="project-block">
-                <select
-                  name="project_type[]"
-                  value={project.projectType}
-                  onChange={(e) =>
-                    updateProject(index, "projectType", e.target.value)
-                  }
-                  required
-                >
-                  <option value="" disabled>
-                    Select a project type
-                  </option>
-                  {estimateOptions.map((opt) => (
-                    <option key={opt.label}>{opt.label}</option>
-                  ))}
-                </select>
-
-                <textarea
-                  name="project_details[]"
-                  placeholder={
-                    estimateOptions.find((o) => o.label === project.projectType)?.hint ??
-                    "Tell us about your project"
-                  }
-                  value={project.details}
-                  onChange={(e) =>
-                    updateProject(index, "details", e.target.value)
-                  }
-                  required
-                />
-              </div>
-            ))}
-
-            <button
-              type="button"
-              className="btn btn-secondary"
-              onClick={addProject}
-            >
-              + Add Another Project
-            </button>
-
-            <button className="btn btn-primary" type="submit">
-              Submit Estimate Request
-            </button>
-          </form>
+            <p style={{ margin: 0 }}>
+              <strong style={{ color: "var(--gold-soft)" }}>Phone:</strong>
+              <br />
+              <a href="tel:+12087141951">208.714.1951</a>
+            </p>
+            <p style={{ margin: 0 }}>
+              <strong style={{ color: "var(--gold-soft)" }}>Email:</strong>
+              <br />
+              <a href="mailto:kevin@ipcepoxy.com">kevin@ipcepoxy.com</a>
+            </p>
+            <p style={{ margin: 0 }}>
+              <strong style={{ color: "var(--gold-soft)" }}>
+                Service Area:
+              </strong>
+              <br />
+              Coeur d&apos;Alene, Spokane, and surrounding Inland Northwest
+              communities
+            </p>
+          </div>
         </div>
       </div>
     </main>

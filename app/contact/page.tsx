@@ -4,7 +4,7 @@ import { ContactForm } from "./ContactForm";
 export const metadata: Metadata = {
   title: "Free Estimate | Contact Us",
   description:
-    "Request a free estimate from Inland Pacific Coatings. We serve Coeur d'Alene, Spokane, and the Inland Northwest with premium epoxy countertops, decorative floors, garage coatings, and outdoor surfaces.",
+    "Request a free estimate from Inland Pacific Coatings. We serve Coeur d'Alene, Spokane, and the Inland Northwest with epoxy countertops and floors, garage coatings, painting, and roof rejuvenation.",
   alternates: { canonical: "/contact" },
 };
 
